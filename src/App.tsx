@@ -1254,18 +1254,65 @@ function App() {
 		}
 	};
 
+	const pageStyle : React.CSSProperties = {
+		minHeight: "100vh",
+		boxSizing: "border-box",
+		padding: "16px",
+		fontFamily: "'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Yu Gothic', 'Meiryo', sans-serif",
+		color: "#111827",
+		backgroundColor: "#f8fafc",
+	};
+
+	const toolbarStyle : React.CSSProperties = {
+		display: "flex",
+		flexWrap: "wrap",
+		gap: "8px",
+		alignItems: "center",
+		marginTop: "12px",
+		marginBottom: "12px",
+	};
+
+	const formControlStyle : React.CSSProperties = {
+		font: "inherit",
+	};
+
+	const rangePanelStyle : React.CSSProperties = {
+		display: "grid",
+		gap: "8px",
+		maxWidth: "520px",
+		marginBottom: "16px",
+	};
+
+	const rangeLabelStyle : React.CSSProperties = {
+		display: "grid",
+		gridTemplateColumns: "140px minmax(180px, 1fr)",
+		gap: "12px",
+		alignItems: "center",
+	};
+
+	const rangeValueStyle : React.CSSProperties = {
+		fontVariantNumeric: "tabular-nums",
+		whiteSpace: "nowrap",
+	};
+
+	const rangeInputStyle : React.CSSProperties = {
+		width: "100%",
+	};
+
   	return (
-    <div>
+    <div style={pageStyle}>
 		<canvas
 			ref={canvasRef}
 			style={{
-			maxWidth: "100%",
-			border: "1px solid #ccc",
+				display: "block",
+				maxWidth: "100%",
+				border: "1px solid #ccc",
 			}}
 		/>
 
-		<div>
+		<div style={toolbarStyle}>
 			<select
+				style={formControlStyle}
 				defaultValue="bubble"
 				onChange={(event) => {
 					algorithmRef.current = event.target.value;
@@ -1290,13 +1337,14 @@ function App() {
 				<option value="shell">シェルソート</option>
 			</select>
 
-			<button onClick={handleSortButtonClick}>
+			<button style={formControlStyle} onClick={handleSortButtonClick}>
 				{sortStatus === "idle" && "スタート"}
 				{sortStatus === "sorting" && "一時停止"}
 				{sortStatus === "paused" && "再開"}
 			</button>
 
 			<button
+				style={formControlStyle}
 				onClick={() => {
 					isStoppedRef.current = true;
 					isPausedRef.current = false;
@@ -1314,6 +1362,7 @@ function App() {
 			</button>
 
 			<button
+				style={formControlStyle}
 				onClick={
 					() => {
 						if(!contextRef.current || !imageRef.current) return;
@@ -1348,10 +1397,11 @@ function App() {
 			</button>
 		</div>
 
-		<div>
-			<label>
-				音量: {Math.round(audioGain * 100)}%
+		<div style={rangePanelStyle}>
+			<label style={rangeLabelStyle}>
+				<span style={rangeValueStyle}>音量: {Math.round(audioGain * 100)}%</span>
 				<input
+					style={rangeInputStyle}
 					type="range"
 					min="0"
 					max="100"
@@ -1363,9 +1413,10 @@ function App() {
 				/>
 			</label>
 
-			<label>
-				スライス数: {sliceCount}
+			<label style={rangeLabelStyle}>
+				<span style={rangeValueStyle}>スライス数: {sliceCount}</span>
 				<input
+					style={rangeInputStyle}
 					type="range"
 					min="20"
 					max="300"
@@ -1381,9 +1432,10 @@ function App() {
 				/>
 			</label>
 
-			<label>
-				Delay: {sleepTime}ms
+			<label style={rangeLabelStyle}>
+				<span style={rangeValueStyle}>Delay: {sleepTime}ms</span>
 				<input
+					style={rangeInputStyle}
 					type="range"
 					min="0"
 					max="100"
@@ -1401,6 +1453,7 @@ function App() {
 		<div>
 			<p>画像ファイル</p>
 			<input
+				style={formControlStyle}
 				type="file"
 				accept="image/*"
 				onChange={handleImageChange}
@@ -1410,6 +1463,7 @@ function App() {
 		<div>
 			<p>音声ファイル</p>
 			<input
+				style={formControlStyle}
 				type="file"
 				accept="audio/*"
 				onChange={handleAudioChange}
